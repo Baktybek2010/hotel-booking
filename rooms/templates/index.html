@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang='ru'>
+<head>
+    <meta charset='UTF-8'>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Hotel Booking</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        *{
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        body{
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(to right, #0f172a, #1e293b);
+            color: white;
+        }
+
+        .container{
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(255,255,255,0.05);
+            border-radius: 25px;
+            box-shadow: 0 0 40px rgba(0,0,0,0.6);
+            width: 95%;
+            max-width: 700px;
+        }
+
+        h1{
+            font-size: 56px;
+            margin-bottom: 15px;
+            color: #2f9cf4;
+        }
+
+        p{
+            font-size: 22px;
+            margin-bottom: 40px;
+        }
+
+        .btn{
+            display: inline-block;
+            background: #2f9cf4;
+            color: white;
+            padding: 16px 40px;
+            margin: 15px;
+            border-radius: 60px;
+            text-decoration: none;
+            font-size: 20px;
+            font-weight: 700;
+            transition: 0.3s;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+        }
+
+        .btn:hover{
+            background: #0b87ec;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.4);
+        }
+
+        .links a{
+            display: block;
+            margin: 20px 0;
+            color: #f1f5f9;
+            text-decoration: none;
+            font-size: 20px;
+            transition: 0.3s;
+        }
+
+        .links a:hover{
+            color: #2f9cf4;
+        }
+
+        hr{
+            border: 0;
+            height: 1px;
+            background: rgba(255,255,255,0.2);
+            margin: 40px 0;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🏨 Hotel Booking</h1>
+        <p>Бронируй комфортные комнаты онлайн за пару кликов!</p>
+
+        {% if user.is_authenticated %}
+            <p>Привет, {{ user.username }} 👋</p>
+            <a href="/logout/" class="btn">🚪 Выйти</a>
+        {% else %}
+            <a href="/signup/" class="btn">📝 Регистрация</a>
+            <a href="/login/" class="btn">🔐 Войти</a>
+        {% endif %}
+
+        <hr>
+
+        <div class="links">
+            <a href="{% url 'rooms' %}" class="btn">📦 Смотреть комнаты</a>
+            {% if user.is_authenticated %}
+                <a href="/bookings/" class="btn">📖 Мои брони</a>
+            {% endif %}
+            <a href="/admin/" class="btn">⚙️ Админка</a>
+        </div>
+    </div>
+</body>
+</html>
